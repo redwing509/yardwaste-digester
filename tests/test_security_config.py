@@ -291,7 +291,8 @@ class TestApplicabilityRules(unittest.TestCase):
 class TestRepoSecurityConfig(unittest.TestCase):
     def test_dependabot_matches_real_ecosystems_only(self):
         applicable = applicable_ecosystems(REPO)
-        self.assertEqual(applicable, {"github-actions"})
+        # compost-bench/requirements.txt is the only package manifest.
+        self.assertEqual(applicable, {"github-actions", "pip"})
         config = load(REPO / ".github" / "dependabot.yml")
         self.assertEqual(config["version"], 2)
         updates = config["updates"]
@@ -303,6 +304,8 @@ class TestRepoSecurityConfig(unittest.TestCase):
         actions = next(item for item in updates if item["package-ecosystem"] == "github-actions")
         self.assertEqual(actions["directory"], "/")
         self.assertEqual(actions["schedule"]["interval"], "weekly")
+        pip = next(item for item in updates if item["package-ecosystem"] == "pip")
+        self.assertEqual(pip["directory"], "/compost-bench")
 
     def test_codeql_is_python_without_a_build(self):
         path = REPO / ".github" / "workflows" / "codeql.yml"
