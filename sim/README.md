@@ -25,6 +25,7 @@ sources or are labelled ASSUMPTION in each model's docstring. No numbers are inv
 | HTC process water + UF/RO (TORAY-M03, DUPONT-M01) | ADM1 on HTC process water | planned: needs a sourced feed COD split (GAP-04) |
 | NH3 contactor and struvite (PO4-01) | QSDsan/EXPOsan modules | planned |
 | Torrefaction condensate VFA (PO3-01) | none suitable yet | open |
+| Feed-composition CH4 share and yield | `methane/`: A Buswell-Boyle, B FNR substance groups + first order, C ADM1 feed adapter; first case `../docs/case-studies/tanzania-kimbiji/` | run, not validated |
 
 ## Small-system focus (James, Oct 31, 2026)
 Priority is the DIY leach-bed (`../diy/`) and the $50k-100k small unit (`../small-unit/`): ~1-6 m3/h biogas.

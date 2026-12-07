@@ -1,0 +1,772 @@
+{
+ "status": "run, not validated",
+ "engine_a": {
+  "ch4_pct": {
+   "min": 53.57395002682761,
+   "max": 56.426818817367284
+  },
+  "ch4_pct_at_75_25": {
+   "min": 53.7263225632354,
+   "max": 56.006109956714724
+  },
+  "tmy_l_per_kg_vs": {
+   "min": 476.6985546490984,
+   "max": 552.2905161068187
+  },
+  "rows": [
+   {
+    "fw": "FW_poggio2016",
+    "gw": "GW_poggio2016",
+    "food_share": 0.65,
+    "ch4_pct": 55.58208974377895,
+    "tmy_l_per_kg_vs": 539.7740343623612
+   },
+   {
+    "fw": "FW_poggio2016",
+    "gw": "GW_poggio2016",
+    "food_share": 0.75,
+    "ch4_pct": 56.006109956714724,
+    "tmy_l_per_kg_vs": 546.0322752345899
+   },
+   {
+    "fw": "FW_poggio2016",
+    "gw": "GW_poggio2016",
+    "food_share": 0.85,
+    "ch4_pct": 56.426818817367284,
+    "tmy_l_per_kg_vs": 552.2905161068187
+   },
+   {
+    "fw": "FW_poggio2016",
+    "gw": "GW_brown2020",
+    "food_share": 0.65,
+    "ch4_pct": 55.55727962472392,
+    "tmy_l_per_kg_vs": 536.9612532147463
+   },
+   {
+    "fw": "FW_poggio2016",
+    "gw": "GW_brown2020",
+    "food_share": 0.75,
+    "ch4_pct": 55.98992523161493,
+    "tmy_l_per_kg_vs": 544.0231458434364
+   },
+   {
+    "fw": "FW_poggio2016",
+    "gw": "GW_brown2020",
+    "food_share": 0.85,
+    "ch4_pct": 56.41801361726332,
+    "tmy_l_per_kg_vs": 551.0850384721264
+   },
+   {
+    "fw": "FW_orangun2021",
+    "gw": "GW_poggio2016",
+    "food_share": 0.65,
+    "ch4_pct": 53.610892233648485,
+    "tmy_l_per_kg_vs": 482.89025261534005
+   },
+   {
+    "fw": "FW_orangun2021",
+    "gw": "GW_poggio2016",
+    "food_share": 0.75,
+    "ch4_pct": 53.75235304352969,
+    "tmy_l_per_kg_vs": 480.3971424495652
+   },
+   {
+    "fw": "FW_orangun2021",
+    "gw": "GW_poggio2016",
+    "food_share": 0.85,
+    "ch4_pct": 53.89605007186557,
+    "tmy_l_per_kg_vs": 477.9040322837907
+   },
+   {
+    "fw": "FW_orangun2021",
+    "gw": "GW_brown2020",
+    "food_share": 0.65,
+    "ch4_pct": 53.57395002682761,
+    "tmy_l_per_kg_vs": 480.0774714677249
+   },
+   {
+    "fw": "FW_orangun2021",
+    "gw": "GW_brown2020",
+    "food_share": 0.75,
+    "ch4_pct": 53.7263225632354,
+    "tmy_l_per_kg_vs": 478.3880130584117
+   },
+   {
+    "fw": "FW_orangun2021",
+    "gw": "GW_brown2020",
+    "food_share": 0.85,
+    "ch4_pct": 53.88065363616974,
+    "tmy_l_per_kg_vs": 476.6985546490984
+   }
+  ]
+ },
+ "engine_b": {
+  "ch4_pct": {
+   "min": 59.538856318435535,
+   "max": 60.44457060679037
+  },
+  "ch4_l_per_kg_vs": {
+   "min": 286.8280279931415,
+   "max": 356.97669030000003
+  },
+  "central": {
+   "food_share": 0.75,
+   "vfa_as": "none",
+   "gw_lipid": null,
+   "hrt_d": 40,
+   "reactor": "cstr",
+   "ch4_pct": 60.274775708838916,
+   "ch4_l_per_kg_vs": 317.0065685570211
+  },
+  "rows": [
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 60.07831481820705,
+    "ch4_l_per_kg_vs": 290.38083167440897
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 60.07831481820705,
+    "ch4_l_per_kg_vs": 300.11598638621604
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 60.07831481820705,
+    "ch4_l_per_kg_vs": 292.75266217893267
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 60.07831481820705,
+    "ch4_l_per_kg_vs": 300.1159864499304
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 60.07831481820705,
+    "ch4_l_per_kg_vs": 295.1650576794848
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 60.07831481820705,
+    "ch4_l_per_kg_vs": 300.11598645000004
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 59.78320859965586,
+    "ch4_l_per_kg_vs": 286.8280279931415
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 59.78320859965586,
+    "ch4_l_per_kg_vs": 296.38953639106484
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 59.78320859965586,
+    "ch4_l_per_kg_vs": 289.1579819809129
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 59.78320859965586,
+    "ch4_l_per_kg_vs": 296.3895364499357
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 59.78320859965586,
+    "ch4_l_per_kg_vs": 291.52750200200387
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 59.78320859965586,
+    "ch4_l_per_kg_vs": 296.38953645000004
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 59.82844311398549,
+    "ch4_l_per_kg_vs": 296.52906750538773
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 59.82844311398549,
+    "ch4_l_per_kg_vs": 306.4659866351907
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 59.82844311398549,
+    "ch4_l_per_kg_vs": 298.95008936467616
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 59.82844311398549,
+    "ch4_l_per_kg_vs": 306.4659866999293
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 59.82844311398549,
+    "ch4_l_per_kg_vs": 301.41249493568705
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 59.82844311398549,
+    "ch4_l_per_kg_vs": 306.46598670000003
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 59.538856318435535,
+    "ch4_l_per_kg_vs": 292.9762638241203
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 59.538856318435535,
+    "ch4_l_per_kg_vs": 302.73953664003943
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 59.538856318435535,
+    "ch4_l_per_kg_vs": 295.3554091666564
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 59.538856318435535,
+    "ch4_l_per_kg_vs": 302.7395366999346
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 59.538856318435535,
+    "ch4_l_per_kg_vs": 297.77493925820613
+   },
+   {
+    "food_share": 0.65,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 59.538856318435535,
+    "ch4_l_per_kg_vs": 302.73953670000003
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 60.274775708838916,
+    "ch4_l_per_kg_vs": 314.51197717396315
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 60.274775708838916,
+    "ch4_l_per_kg_vs": 324.7407997044394
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 60.274775708838916,
+    "ch4_l_per_kg_vs": 317.0065685570211
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 60.274775708838916,
+    "ch4_l_per_kg_vs": 324.74079974995027
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 60.274775708838916,
+    "ch4_l_per_kg_vs": 319.5421895567749
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 60.274775708838916,
+    "ch4_l_per_kg_vs": 324.74079975
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 60.08081904119886,
+    "ch4_l_per_kg_vs": 311.9742602587721
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 60.08081904119886,
+    "ch4_l_per_kg_vs": 322.07904970790275
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 60.08081904119886,
+    "ch4_l_per_kg_vs": 314.43893984414984
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 60.08081904119886,
+    "ch4_l_per_kg_vs": 322.0790497499541
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 60.08081904119886,
+    "ch4_l_per_kg_vs": 316.9439355014313
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 60.08081904119886,
+    "ch4_l_per_kg_vs": 322.07904975
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 60.015250527900534,
+    "ch4_l_per_kg_vs": 321.2758517670955
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 60.015250527900534,
+    "ch4_l_per_kg_vs": 331.72133845370695
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 60.015250527900534,
+    "ch4_l_per_kg_vs": 323.8233098588174
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 60.015250527900534,
+    "ch4_l_per_kg_vs": 331.72133849994947
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 60.015250527900534,
+    "ch4_l_per_kg_vs": 326.4126493826336
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 60.015250527900534,
+    "ch4_l_per_kg_vs": 331.7213385
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 59.8249471787062,
+    "ch4_l_per_kg_vs": 318.7381348519045
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 59.8249471787062,
+    "ch4_l_per_kg_vs": 329.0595884571703
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 59.8249471787062,
+    "ch4_l_per_kg_vs": 321.25568114594614
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 59.8249471787062,
+    "ch4_l_per_kg_vs": 329.05958849995324
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 59.8249471787062,
+    "ch4_l_per_kg_vs": 323.81439532729013
+   },
+   {
+    "food_share": 0.75,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 59.8249471787062,
+    "ch4_l_per_kg_vs": 329.0595885
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 60.44457060679037,
+    "ch4_l_per_kg_vs": 338.6431226735174
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 60.44457060679037,
+    "ch4_l_per_kg_vs": 349.36561302266267
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 60.44457060679037,
+    "ch4_l_per_kg_vs": 341.2604749351096
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 60.44457060679037,
+    "ch4_l_per_kg_vs": 349.3656130499702
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 60.44457060679037,
+    "ch4_l_per_kg_vs": 343.9193214340649
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 60.44457060679037,
+    "ch4_l_per_kg_vs": 349.36561305
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 60.33680953178196,
+    "ch4_l_per_kg_vs": 337.1204925244027
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 60.33680953178196,
+    "ch4_l_per_kg_vs": 347.76856302474073
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 60.33680953178196,
+    "ch4_l_per_kg_vs": 339.7198977073868
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 60.33680953178196,
+    "ch4_l_per_kg_vs": 347.76856304997244
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 60.33680953178196,
+    "ch4_l_per_kg_vs": 342.3603690008588
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "none",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 60.33680953178196,
+    "ch4_l_per_kg_vs": 347.76856305
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 60.176558628303,
+    "ch4_l_per_kg_vs": 346.02263602880333
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 60.176558628303,
+    "ch4_l_per_kg_vs": 356.9766902722232
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 60.176558628303,
+    "ch4_l_per_kg_vs": 348.6965303529586
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 60.176558628303,
+    "ch4_l_per_kg_vs": 356.9766902999697
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 60.176558628303,
+    "ch4_l_per_kg_vs": 351.4128038295802
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": null,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 60.176558628303,
+    "ch4_l_per_kg_vs": 356.97669030000003
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "cstr",
+    "ch4_pct": 60.070838834053646,
+    "ch4_l_per_kg_vs": 344.50000587968873
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 30,
+    "reactor": "pfr",
+    "ch4_pct": 60.070838834053646,
+    "ch4_l_per_kg_vs": 355.3796402743012
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "cstr",
+    "ch4_pct": 60.070838834053646,
+    "ch4_l_per_kg_vs": 347.15595312523584
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 40,
+    "reactor": "pfr",
+    "ch4_pct": 60.070838834053646,
+    "ch4_l_per_kg_vs": 355.379640299972
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "cstr",
+    "ch4_pct": 60.070838834053646,
+    "ch4_l_per_kg_vs": 349.85385139637407
+   },
+   {
+    "food_share": 0.85,
+    "vfa_as": "carbohydrate",
+    "gw_lipid": 0.05,
+    "hrt_d": 60,
+    "reactor": "pfr",
+    "ch4_pct": 60.070838834053646,
+    "ch4_l_per_kg_vs": 355.3796403
+   }
+  ]
+ }
+}

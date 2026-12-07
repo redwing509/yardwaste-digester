@@ -32,3 +32,6 @@ jobs:
       - name: DIY controller tests
         working-directory: diy
         run: python3 -m unittest discover -s tests -v
+
+      - name: Methane engine tests (stdlib only, no ADM1 integration)
+        run: python3 -m unittest discover -s sim/methane/tests -t . -v
