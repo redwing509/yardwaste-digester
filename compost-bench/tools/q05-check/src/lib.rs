@@ -118,6 +118,81 @@ pub fn check_point(key: &str, primary: Option<&Value>, refined: Option<&Value>) 
     c
 }
 
+/// Q-02: flat `pyadm1_predictions.json` objects (r4 vs r4-refine). Every finite
+/// numeric non-underscore key present in both must agree within `CONV_REL`
+/// (absolute `ZERO_ABS` when the refined value is 0), and the final-state gas
+/// CH4 balance (`_ch4_out_kgCOD_d` vs `_ch4_transfer_kgCOD_d`) must close
+/// within `BAL_REL`. Qad and Top are inputs and are skipped.
+pub const ZERO_ABS: f64 = 1e-12;
+
+pub fn check_flat(primary: &Value, refined: &Value) -> PointCheck {
+    let mut c = PointCheck {
+        key: "q02".into(),
+        conv_worst: 0.0,
+        conv_metric: String::new(),
+        balance_rel: f64::NAN,
+        pass: true,
+        notes: Vec::new(),
+    };
+    let (Value::Obj(pm), Value::Obj(_)) = (primary, refined) else {
+        c.pass = false;
+        c.notes.push("predictions are not JSON objects".into());
+        return c;
+    };
+    let mut n = 0usize;
+    for (k, v) in pm {
+        if k.starts_with('_') || k == "Qad" || k == "Top" {
+            continue;
+        }
+        let Some(a) = v.as_f64().filter(|x| x.is_finite()) else {
+            continue;
+        };
+        let Some(b) = num(refined, k) else {
+            c.pass = false;
+            c.notes
+                .push(format!("{k} missing or non-finite in refined"));
+            continue;
+        };
+        n += 1;
+        let d = if b == 0.0 {
+            (a - b).abs() / ZERO_ABS * CONV_REL
+        } else {
+            rel(a, b)
+        };
+        if d > c.conv_worst {
+            c.conv_worst = d;
+            c.conv_metric = k.clone();
+        }
+        if d > CONV_REL {
+            c.pass = false;
+            c.notes
+                .push(format!("{k} not converged: {a} vs refined {b}"));
+        }
+    }
+    if n == 0 {
+        c.pass = false;
+        c.notes.push("no numeric variables compared".into());
+    }
+    match (
+        num(primary, "_ch4_out_kgCOD_d"),
+        num(primary, "_ch4_transfer_kgCOD_d"),
+    ) {
+        (Some(o), Some(t)) => {
+            c.balance_rel = rel(o, t);
+            if c.balance_rel > BAL_REL {
+                c.pass = false;
+                c.notes
+                    .push(format!("gas CH4 balance open: out {o} vs transfer {t}"));
+            }
+        }
+        _ => {
+            c.pass = false;
+            c.notes.push("CH4 balance fields missing".into());
+        }
+    }
+    c
+}
+
 pub fn check_all(
     primary: &BTreeMap<String, Value>,
     refined: &BTreeMap<String, Value>,
@@ -156,6 +231,29 @@ mod tests {
         let c = check_point("k", Some(&p), Some(&r));
         assert!(c.pass, "{c:?}");
         assert!(c.balance_rel < 1e-5);
+    }
+
+    #[test]
+    fn flat_converged_passes_and_loose_fails() {
+        let a = json::parse(r#"{"S_ac":0.1976,"Qgas":2955.7,"Qad":170,"_ch4_out_kgCOD_d":100.0,"_ch4_transfer_kgCOD_d":100.01}"#).unwrap();
+        let b = json::parse(r#"{"S_ac":0.19760001,"Qgas":2955.70001,"Qad":170}"#).unwrap();
+        let c = check_flat(&a, &b);
+        assert!(c.pass, "{c:?}");
+        let loose = json::parse(r#"{"S_ac":0.1976,"Qgas":3055.0,"Qad":170}"#).unwrap();
+        assert!(!check_flat(&a, &loose).pass);
+        let open = json::parse(r#"{"S_ac":0.1976,"Qgas":2955.7,"_ch4_out_kgCOD_d":92.0,"_ch4_transfer_kgCOD_d":100.0}"#).unwrap();
+        assert!(!check_flat(&open, &b).pass);
+    }
+
+    #[test]
+    fn flat_zero_reference_uses_absolute_floor() {
+        let a =
+            json::parse(r#"{"X":1e-13,"_ch4_out_kgCOD_d":1,"_ch4_transfer_kgCOD_d":1}"#).unwrap();
+        let b = json::parse(r#"{"X":0.0}"#).unwrap();
+        assert!(check_flat(&a, &b).pass);
+        let a2 =
+            json::parse(r#"{"X":1e-9,"_ch4_out_kgCOD_d":1,"_ch4_transfer_kgCOD_d":1}"#).unwrap();
+        assert!(!check_flat(&a2, &b).pass);
     }
 
     #[test]

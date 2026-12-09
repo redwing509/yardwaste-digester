@@ -93,6 +93,11 @@ def run_pyadm1(pyadm1_path=DEFAULT_PYADM1, step_d=STEP_D, t_days=T_DAYS, q_m3_d=
     import pandas as pd
 
     ns = load_official(pyadm1_path)
+    # Same explicit solve_ivp tolerances as the Q-05 r3/r4 fix (see
+    # Q05-R3-SOLVER-TOLERANCE.md). Imported lazily: adm1_sweep_pyadm1 imports
+    # this module at load time.
+    from adm1_sweep_pyadm1 import wrap_simulate_checked
+    wrap_simulate_checked(ns)
     ns["q_ad"] = float(q_m3_d)
     times = np.arange(0.0, t_days + 1e-12, step_d)
     rows = []
@@ -152,6 +157,10 @@ def run_pyadm1(pyadm1_path=DEFAULT_PYADM1, step_d=STEP_D, t_days=T_DAYS, q_m3_d=
     if q_head < 0:
         q_head = 0.0
     q_atm = q_head * p_gas / P_ATM
+    # Gas-phase CH4 balance at the end state: transfer = k_L_a (S_ch4 - 64 K_H p_ch4) V_liq
+    ch4_transfer = float(ns["k_L_a"]) * (
+        float(ns["S_ch4"]) - COD_CH4 * float(ns["K_H_ch4"]) * p_ch4
+    ) * float(ns["V_liq"])
 
     pred = {
         "S_su": float(ns["S_su"]), "S_aa": float(ns["S_aa"]), "S_fa": float(ns["S_fa"]),
@@ -177,6 +186,10 @@ def run_pyadm1(pyadm1_path=DEFAULT_PYADM1, step_d=STEP_D, t_days=T_DAYS, q_m3_d=
         "_step_d": step_d,
         "_t_days": t_days,
         "_solver": "DOP853+DAESolve",
+        "_solver_rtol": ns["_solver_rtol"],
+        "_solver_atol": ns["_solver_atol"],
+        "_ch4_out_kgCOD_d": q_head * s_ch4,
+        "_ch4_transfer_kgCOD_d": ch4_transfer,
         "_append_shim": ns["_append_shim"],
         "_pyadm1_path": str(Path(pyadm1_path).resolve()),
         "_commit": COMMIT,
