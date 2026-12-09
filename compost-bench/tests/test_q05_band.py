@@ -327,5 +327,42 @@ class SolverToleranceTests(unittest.TestCase):
         self.assertEqual((ident["solver_rtol"], ident["solver_atol"]), (1e-8, 1e-12))
 
 
+class HorizonOverrideTests(unittest.TestCase):
+    def setUp(self):
+        self._old = os.environ.pop("YWSIM_Q05_HORIZON_D", None)
+
+    def tearDown(self):
+        os.environ.pop("YWSIM_Q05_HORIZON_D", None)
+        if self._old is not None:
+            os.environ["YWSIM_Q05_HORIZON_D"] = self._old
+
+    def test_default_is_point_horizon(self):
+        import run_q05
+        self.assertEqual(run_q05.pyadm1_run_days({"t_days": 200}), 200)
+        self.assertIsNone(run_q05._run_identity()["horizon_override_d"])
+
+    def test_override_lengthens_never_shortens(self):
+        import run_q05
+        os.environ["YWSIM_Q05_HORIZON_D"] = "400"
+        self.assertEqual(run_q05.pyadm1_run_days({"t_days": 200}), 400)
+        self.assertEqual(run_q05.pyadm1_run_days({"t_days": 400}), 400)
+        os.environ["YWSIM_Q05_HORIZON_D"] = "100"
+        self.assertEqual(run_q05.pyadm1_run_days({"t_days": 200}), 200)
+
+    def test_override_is_in_identity_and_invalid_refused(self):
+        import run_q05
+        os.environ["YWSIM_Q05_HORIZON_D"] = "400"
+        self.assertEqual(run_q05._run_identity()["horizon_override_d"], 400)
+        os.environ["YWSIM_Q05_HORIZON_D"] = "0"
+        with self.assertRaises(ValueError):
+            run_q05.horizon_override()
+
+    def test_params_match_still_uses_stored_point_horizon(self):
+        import run_q05
+        os.environ["YWSIM_Q05_HORIZON_D"] = "400"
+        point = {"feed": "bsm2", "T_C": 35.0, "Q": 170.0, "conc_scale": 1.0, "t_days": 200, "class": "S"}
+        self.assertTrue(run_q05._params_match(dict(point), point))
+
+
 if __name__ == "__main__":
     unittest.main()

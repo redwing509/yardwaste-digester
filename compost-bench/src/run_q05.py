@@ -82,6 +82,24 @@ def _sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def horizon_override():
+    """Optional PyADM1 run length (days) from YWSIM_Q05_HORIZON_D (r4: 400)."""
+    raw = os.environ.get("YWSIM_Q05_HORIZON_D")
+    if raw is None or raw == "":
+        return None
+    value = int(raw)
+    if value < 1:
+        raise ValueError("YWSIM_Q05_HORIZON_D must be a positive number of days")
+    return value
+
+
+def pyadm1_run_days(point: dict) -> int:
+    """PyADM1 run length: max(point t_days, horizon override). Never shorter."""
+    horizon = horizon_override()
+    base = int(point["t_days"])
+    return base if horizon is None else max(base, horizon)
+
+
 def _run_identity() -> dict:
     """Current harness identity. Resume only if a cached row matches this."""
     repo = STAGE.parent
@@ -94,6 +112,7 @@ def _run_identity() -> dict:
     }
     from adm1_sweep_pyadm1 import solver_tolerances
     ident["solver_rtol"], ident["solver_atol"] = solver_tolerances()
+    ident["horizon_override_d"] = horizon_override()
     try:
         ident["harness_git_head"] = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=str(repo), text=True
@@ -149,6 +168,7 @@ def _run_one(point: dict) -> dict:
         "Q": point["Q"],
         "conc_scale": point["conc_scale"],
         "t_days": point["t_days"],
+        "t_days_run": pyadm1_run_days(point),
         "class": point["class"],
         "status": "failed",
         "_run_identity": _run_identity(),
@@ -159,7 +179,7 @@ def _run_one(point: dict) -> dict:
             t_c=point["T_C"],
             q_m3_d=point["Q"],
             conc_scale=point["conc_scale"],
-            t_days=point["t_days"],
+            t_days=pyadm1_run_days(point),
         )
         rec.update({
             "status": "ok",
