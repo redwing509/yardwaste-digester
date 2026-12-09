@@ -92,6 +92,8 @@ def _run_identity() -> dict:
         "band_sha256": _sha256(HERE / "adm1_q05_band.py"),
         "run_q05_sha256": _sha256(HERE / "run_q05.py"),
     }
+    from adm1_sweep_pyadm1 import solver_tolerances
+    ident["solver_rtol"], ident["solver_atol"] = solver_tolerances()
     try:
         ident["harness_git_head"] = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=str(repo), text=True
@@ -170,6 +172,9 @@ def _run_one(point: dict) -> dict:
             "_q_gas_headspace": pred["_q_gas_headspace"],
             "_commit": pred["_commit"],
             "_solver": pred["_solver"],
+            "_solver_rtol": pred["_solver_rtol"],
+            "_solver_atol": pred["_solver_atol"],
+            "_ch4_transfer_kgCOD_d": pred["_ch4_transfer_kgCOD_d"],
             "prediction": pred,
         })
     except Exception as exc:

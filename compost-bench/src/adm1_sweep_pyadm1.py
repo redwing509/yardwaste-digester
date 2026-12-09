@@ -22,6 +22,18 @@ from adm1_fullstate_pyadm1 import (
 )
 
 CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
+# solve_ivp tolerances for each 0.25 d official step. The official PyADM1
+# simulate() uses SciPy defaults (rtol 1e-3, atol 1e-6). atol 1e-6 is larger
+# than S_h2 (~2e-7 kg COD/m3) and leaves the stiff k_p gas-outlet valve in a
+# step-size-limited chatter, so the end-of-run q_gas_headspace is biased and
+# the gas-phase CH4 balance does not close (see Q05-R3-SOLVER-TOLERANCE.md).
+# These defaults are the coarsest pair whose results are invariant (<=0.01%)
+# under a further 100x refinement; they were chosen by that convergence rule,
+# not by agreement with the qsdsan rows.
+DEFAULT_RTOL = 1e-8
+DEFAULT_ATOL = 1e-12
+REFINE_RTOL = 1e-10
+REFINE_ATOL = 1e-14
 INFLUENT_FILE = CONFIG_DIR / "q05-packaged-influent.json"
 STATE_NAMES = [
     "S_su", "S_aa", "S_fa", "S_va", "S_bu", "S_pro", "S_ac", "S_h2", "S_ch4",
@@ -139,12 +151,33 @@ def integration_times(t_days, step_d):
     return times
 
 
-def wrap_simulate_checked(ns):
-    """Refuse a short or failed official solve_ivp call (r.y alone hides this)."""
+def solver_tolerances():
+    """(rtol, atol) from YWSIM_PYADM1_RTOL / YWSIM_PYADM1_ATOL or the defaults."""
+    import os
+    rtol = float(os.environ.get("YWSIM_PYADM1_RTOL", DEFAULT_RTOL))
+    atol = float(os.environ.get("YWSIM_PYADM1_ATOL", DEFAULT_ATOL))
+    # Never fall back to the SciPy defaults that produced the biased r2 gas rate.
+    if not (0 < rtol <= 1e-6) or not (0 < atol <= 1e-10):
+        raise ValueError(f"refusing loose or invalid tolerances rtol={rtol} atol={atol}")
+    return rtol, atol
+
+
+def wrap_simulate_checked(ns, rtol=None, atol=None):
+    """Refuse a short or failed official solve_ivp call (r.y alone hides this).
+
+    Same official ADM1_ODE, same DOP853 method and 0.25 d steps; only the
+    solve_ivp error tolerances are set explicitly.
+    """
+    if rtol is None or atol is None:
+        rtol, atol = solver_tolerances()
+    ns["_solver_rtol"] = float(rtol)
+    ns["_solver_atol"] = float(atol)
+
     def simulate_checked(t_step, solvermethod):
         import scipy.integrate
         r = scipy.integrate.solve_ivp(
-            ns["ADM1_ODE"], t_step, ns["state_zero"], method=solvermethod
+            ns["ADM1_ODE"], t_step, ns["state_zero"], method=solvermethod,
+            rtol=float(rtol), atol=float(atol),
         )
         wanted = float(t_step[-1])
         got = float(r.t[-1]) if len(getattr(r, "t", [])) else None
@@ -214,6 +247,12 @@ def run_sweep_pyadm1(
         t0 = float(u)
 
     rates = _gas_rates(ns, constants["T_op"])
+    # Gas-phase CH4 balance at the final state: liquid->gas transfer rate
+    # (official Rho_T_9 * V_liq). At steady state it must equal CH4_kgCOD_d.
+    transfer = float(ns["k_L_a"]) * (
+        float(ns["S_ch4"]) - COD_CH4 * float(ns["K_H_ch4"]) * rates["pgas_ch4"]
+    ) * float(ns["V_liq"])
+    rates["_ch4_transfer_kgCOD_d"] = transfer
     pred = {
         "S_su": float(ns["S_su"]), "S_aa": float(ns["S_aa"]), "S_fa": float(ns["S_fa"]),
         "S_va": float(ns["S_va"]), "S_bu": float(ns["S_bu"]), "S_pro": float(ns["S_pro"]),
@@ -228,6 +267,8 @@ def run_sweep_pyadm1(
         "_step_d": step_d,
         "_t_days": int(t_days),
         "_solver": "DOP853+DAESolve",
+        "_solver_rtol": ns["_solver_rtol"],
+        "_solver_atol": ns["_solver_atol"],
         "_pyadm1_path": str(Path(pyadm1_path).resolve()),
         "_commit": COMMIT,
         "_temperature_constants": constants,

@@ -1,0 +1,9 @@
+[package]
+name = "q05-check"
+version = "0.1.0"
+edition = "2021"
+description = "Q-05 PyADM1 numerical convergence and gas-phase CH4 balance check (std only)"
+license = "MIT"
+publish = false
+
+[dependencies]

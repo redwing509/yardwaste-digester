@@ -273,5 +273,59 @@ class ResumeIdentityTests(unittest.TestCase):
         self.assertTrue(_params_match(point, point))
 
 
+class SolverToleranceTests(unittest.TestCase):
+    """r3 fix: explicit solve_ivp tolerances. No ADM1 integration here."""
+
+    def setUp(self):
+        self._env = {k: os.environ.pop(k) for k in ("YWSIM_PYADM1_RTOL", "YWSIM_PYADM1_ATOL") if k in os.environ}
+
+    def tearDown(self):
+        for k in ("YWSIM_PYADM1_RTOL", "YWSIM_PYADM1_ATOL"):
+            os.environ.pop(k, None)
+        os.environ.update(self._env)
+
+    def test_defaults_are_the_converged_pair(self):
+        from adm1_sweep_pyadm1 import solver_tolerances, DEFAULT_RTOL, DEFAULT_ATOL, REFINE_RTOL, REFINE_ATOL
+        self.assertEqual(solver_tolerances(), (1e-8, 1e-12))
+        self.assertEqual((DEFAULT_RTOL / REFINE_RTOL, DEFAULT_ATOL / REFINE_ATOL), (100.0, 100.0))
+
+    def test_env_override_and_refuses_scipy_defaults(self):
+        from adm1_sweep_pyadm1 import solver_tolerances
+        os.environ["YWSIM_PYADM1_RTOL"] = "1e-10"
+        os.environ["YWSIM_PYADM1_ATOL"] = "1e-14"
+        self.assertEqual(solver_tolerances(), (1e-10, 1e-14))
+        os.environ["YWSIM_PYADM1_RTOL"] = "1e-3"
+        os.environ["YWSIM_PYADM1_ATOL"] = "1e-6"
+        with self.assertRaises(ValueError):
+            solver_tolerances()
+
+    def test_wrapper_passes_tolerances_known_solution(self):
+        """y' = -k (y - 1), y(0) = 0 has the exact solution 1 - exp(-k t)."""
+        import math
+        from adm1_sweep_pyadm1 import wrap_simulate_checked
+        k = 40.0
+        ns = {"ADM1_ODE": lambda t, y: [-k * (y[0] - 1.0)], "state_zero": [0.0]}
+        wrap_simulate_checked(ns)
+        self.assertEqual((ns["_solver_rtol"], ns["_solver_atol"]), (1e-8, 1e-12))
+        y = ns["simulate"]([0.0, 0.25], "DOP853")
+        exact = 1.0 - math.exp(-k * 0.25)
+        self.assertLess(abs(y[0][-1] - exact), 1e-9)
+        loose = {"ADM1_ODE": ns["ADM1_ODE"], "state_zero": [0.0]}
+        wrap_simulate_checked(loose, rtol=1e-6, atol=1e-10)
+        self.assertLess(abs(loose["simulate"]([0.0, 0.25], "DOP853")[0][-1] - exact), 1e-5)
+
+    def test_short_integration_still_refused(self):
+        from adm1_sweep_pyadm1 import wrap_simulate_checked
+        ns = {"ADM1_ODE": lambda t, y: [1.0 / (1.0 - t)], "state_zero": [0.0]}
+        wrap_simulate_checked(ns)
+        with self.assertRaises(RuntimeError):
+            ns["simulate"]([0.0, 2.0], "DOP853")
+
+    def test_run_identity_records_tolerances(self):
+        import run_q05
+        ident = run_q05._run_identity()
+        self.assertEqual((ident["solver_rtol"], ident["solver_atol"]), (1e-8, 1e-12))
+
+
 if __name__ == "__main__":
     unittest.main()
