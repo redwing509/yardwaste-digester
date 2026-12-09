@@ -60,3 +60,32 @@ Brewery centre `DGS:brewery:T35:Q170:s1`, same official PyADM1 code, method and
 2. If `q05-check` fails for any key, r3 is not scored as a PASS.
 3. Score r3 with the unchanged `adm1_q05_band.py` and the unchanged Q-02 anchor.
 4. Report r2 and r3 side by side. Whether r3 supersedes r2 is James's decision.
+
+## r3 results (added after the runs, 28 Nov 2026, 11:28 AM PST)
+
+Result directories (outside the checkout): `/workspace/ywsim-results/q05-pyadm1-r3/`
+(1e-8 / 1e-12) and `/workspace/ywsim-results/q05-pyadm1-r3-refine/` (1e-10 / 1e-14).
+Harness commit `ca395aa`. Box, nice 19, 2 + 2 workers.
+
+- Band scoring (unchanged `adm1_q05_band.py`, unchanged Q-02 anchor): **15/15
+  points PASS, Q-02 anchor PASS, `Q-05 PASS`** at both tolerance levels.
+- Brewery CH4_kgCOD_d vs qsdsan: T35 Q170 s1 0.0019% (r2 7.644%); T30 Q68 s0.5
+  0.343% (r2 5.283%); T40 Q255 s1.5 0.0005% (r2 3.520%). BSM2 centre 0.0034%
+  (r2 3.217%). The r3 brewery values also agree with jADM1_BSM (Q-05b) to <0.4%.
+- `q05-check` convergence: every key and metric changes by at most 1.1e-6
+  relative under 100x tighter tolerances (limit 1e-4). PASS for all 15.
+- `q05-check` gas CH4 balance: 14/15 close within 0.1%. **`DGS:brewery:T30:Q68:s0.5`
+  is open by 0.257%**, so the rule fixed above (step 2) says r3 is not scored as
+  a PASS on its own.
+
+Why that one key is open: it is not numerical (it is converged to 1.1e-6). It is
+the frozen 200 d horizon. That point has HRT = 3400/68 = 50 d and very low
+loading, so at 200 d (4 HRTs) the digester is still settling from the shared
+initial state. A diagnostic continuation of the same key with the r3 settings
+(`transient-brewery-T30.txt`, not scored) shows the gas-balance gap shrinking
+smoothly: 1.78% at 100 d, 0.57% at 160 d, 0.26% at 200 d, 0.034% at 300 d,
+0.004% at 400 d, with CH4 rising from 195.48 to 196.18 kg COD/d. That is a slow
+transient, not solver chatter (r2 chatter left the brewery centre 7.9% open
+with no trend). The balance test assumed steady state, which this frozen key
+does not reach. The check was not changed after the run; the decision on
+whether to accept r3 with this disclosed is James's.
