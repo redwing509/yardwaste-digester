@@ -37,6 +37,7 @@ pub fn parse(text: &str) -> Result<Value, String> {
     let mut p = Parser {
         b: text.as_bytes(),
         i: 0,
+        depth: 0,
     };
     let v = p.value()?;
     p.ws();
@@ -46,9 +47,13 @@ pub fn parse(text: &str) -> Result<Value, String> {
     Ok(v)
 }
 
+/// Nesting limit (Python's json stops near 1000): deeper input is an error, not a stack overflow.
+const MAX_DEPTH: usize = 256;
+
 struct Parser<'a> {
     b: &'a [u8],
     i: usize,
+    depth: usize,
 }
 
 impl Parser<'_> {
@@ -71,8 +76,22 @@ impl Parser<'_> {
     fn value(&mut self) -> Result<Value, String> {
         self.ws();
         match self.peek() {
-            Some(b'{') => self.obj(),
-            Some(b'[') => self.arr(),
+            Some(b'{') | Some(b'[') if self.depth >= MAX_DEPTH => Err(format!(
+                "nesting deeper than {MAX_DEPTH} at byte {}",
+                self.i
+            )),
+            Some(b'{') => {
+                self.depth += 1;
+                let r = self.obj();
+                self.depth -= 1;
+                r
+            }
+            Some(b'[') => {
+                self.depth += 1;
+                let r = self.arr();
+                self.depth -= 1;
+                r
+            }
             Some(b'"') => Ok(Value::Str(self.string()?)),
             Some(b't') => self.lit("true", Value::Bool(true)),
             Some(b'f') => self.lit("false", Value::Bool(false)),
@@ -221,6 +240,14 @@ mod tests {
         assert_eq!(v.get("x").unwrap().as_f64(), Some(-1.5e-3));
         assert_eq!(v.get("s").unwrap().as_str(), Some("\u{b0}C"));
         assert!(parse("{\"a\":1} x").is_err());
+    }
+
+    #[test]
+    fn deep_nesting_is_an_error_not_a_crash() {
+        let deep = "[".repeat(100_000);
+        assert!(parse(&deep).is_err());
+        let ok = format!("{}1{}", "[".repeat(200), "]".repeat(200));
+        assert!(parse(&ok).is_ok());
     }
 
     #[test]
