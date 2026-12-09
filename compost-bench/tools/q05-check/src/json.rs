@@ -34,7 +34,10 @@ impl Value {
 }
 
 pub fn parse(text: &str) -> Result<Value, String> {
-    let mut p = Parser { b: text.as_bytes(), i: 0 };
+    let mut p = Parser {
+        b: text.as_bytes(),
+        i: 0,
+    };
     let v = p.value()?;
     p.ws();
     if p.i != p.b.len() {
@@ -86,11 +89,18 @@ impl Parser<'_> {
             self.i += 9;
             return Ok(Value::Num(f64::NEG_INFINITY));
         }
-        while self.i < self.b.len() && matches!(self.b[self.i], b'-' | b'+' | b'.' | b'e' | b'E' | b'0'..=b'9') {
+        while self.i < self.b.len()
+            && matches!(
+                self.b[self.i],
+                b'-' | b'+' | b'.' | b'e' | b'E' | b'0'..=b'9'
+            )
+        {
             self.i += 1;
         }
         let s = std::str::from_utf8(&self.b[start..self.i]).map_err(|e| e.to_string())?;
-        s.parse::<f64>().map(Value::Num).map_err(|e| format!("number {s:?}: {e}"))
+        s.parse::<f64>()
+            .map(Value::Num)
+            .map_err(|e| format!("number {s:?}: {e}"))
     }
     fn string(&mut self) -> Result<String, String> {
         self.i += 1;
@@ -114,8 +124,11 @@ impl Parser<'_> {
                         b't' => out.push('\t'),
                         b'u' => {
                             let h = self.b.get(self.i..self.i + 4).ok_or("bad \\u")?;
-                            let code = u32::from_str_radix(std::str::from_utf8(h).map_err(|e| e.to_string())?, 16)
-                                .map_err(|e| e.to_string())?;
+                            let code = u32::from_str_radix(
+                                std::str::from_utf8(h).map_err(|e| e.to_string())?,
+                                16,
+                            )
+                            .map_err(|e| e.to_string())?;
                             self.i += 4;
                             out.push(char::from_u32(code).unwrap_or('\u{fffd}'));
                         }
@@ -132,7 +145,9 @@ impl Parser<'_> {
                         _ => 4,
                     };
                     let end = (start + len).min(self.b.len());
-                    out.push_str(std::str::from_utf8(&self.b[start..end]).map_err(|e| e.to_string())?);
+                    out.push_str(
+                        std::str::from_utf8(&self.b[start..end]).map_err(|e| e.to_string())?,
+                    );
                     self.i = end;
                 }
             }
@@ -199,7 +214,9 @@ mod tests {
 
     #[test]
     fn parses_row() {
-        let v = parse(r#"{"key":"DGS:a","x":-1.5e-3,"o":{"n":null,"b":true},"a":[1,2],"s":"\u00b0C"}"#).unwrap();
+        let v =
+            parse(r#"{"key":"DGS:a","x":-1.5e-3,"o":{"n":null,"b":true},"a":[1,2],"s":"\u00b0C"}"#)
+                .unwrap();
         assert_eq!(v.get("key").unwrap().as_str(), Some("DGS:a"));
         assert_eq!(v.get("x").unwrap().as_f64(), Some(-1.5e-3));
         assert_eq!(v.get("s").unwrap().as_str(), Some("\u{b0}C"));

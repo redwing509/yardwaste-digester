@@ -82,7 +82,11 @@ pub fn check_point(key: &str, primary: Option<&Value>, refined: Option<&Value>) 
             ok = false;
             continue;
         };
-        let (d, lim) = if m == "pH" { ((a - b).abs(), CONV_PH_ABS) } else { (rel(a, b), CONV_REL) };
+        let (d, lim) = if m == "pH" {
+            ((a - b).abs(), CONV_PH_ABS)
+        } else {
+            (rel(a, b), CONV_REL)
+        };
         // Normalise so worst is comparable across metric kinds.
         let score = d / lim;
         if score > worst || c.conv_metric.is_empty() {
@@ -92,7 +96,8 @@ pub fn check_point(key: &str, primary: Option<&Value>, refined: Option<&Value>) 
         }
         if d > lim {
             ok = false;
-            c.notes.push(format!("{m} not converged: {a} vs refined {b}"));
+            c.notes
+                .push(format!("{m} not converged: {a} vs refined {b}"));
         }
     }
     match (num(p, "CH4_kgCOD_d"), num(p, "_ch4_transfer_kgCOD_d")) {
@@ -100,7 +105,8 @@ pub fn check_point(key: &str, primary: Option<&Value>, refined: Option<&Value>) 
             c.balance_rel = rel(out, tr);
             if c.balance_rel > BAL_REL {
                 ok = false;
-                c.notes.push(format!("gas CH4 balance open: out {out} vs transfer {tr}"));
+                c.notes
+                    .push(format!("gas CH4 balance open: out {out} vs transfer {tr}"));
             }
         }
         _ => {
@@ -112,8 +118,14 @@ pub fn check_point(key: &str, primary: Option<&Value>, refined: Option<&Value>) 
     c
 }
 
-pub fn check_all(primary: &BTreeMap<String, Value>, refined: &BTreeMap<String, Value>, keys: &[String]) -> Vec<PointCheck> {
-    keys.iter().map(|k| check_point(k, primary.get(k), refined.get(k))).collect()
+pub fn check_all(
+    primary: &BTreeMap<String, Value>,
+    refined: &BTreeMap<String, Value>,
+    keys: &[String],
+) -> Vec<PointCheck> {
+    keys.iter()
+        .map(|k| check_point(k, primary.get(k), refined.get(k)))
+        .collect()
 }
 
 #[cfg(test)]

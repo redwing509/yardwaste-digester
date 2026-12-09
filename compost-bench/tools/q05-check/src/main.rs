@@ -10,7 +10,11 @@ fn main() -> ExitCode {
         eprintln!("usage: q05-check PRIMARY.jsonl REFINED.jsonl [KEY...]");
         return ExitCode::from(2);
     }
-    let read = |p: &str| std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}")).and_then(|t| load_rows(&t));
+    let read = |p: &str| {
+        std::fs::read_to_string(p)
+            .map_err(|e| format!("{p}: {e}"))
+            .and_then(|t| load_rows(&t))
+    };
     let (primary, refined) = match (read(&args[0]), read(&args[1])) {
         (Ok(a), Ok(b)) => (a, b),
         (Err(e), _) | (_, Err(e)) => {
@@ -18,7 +22,11 @@ fn main() -> ExitCode {
             return ExitCode::from(2);
         }
     };
-    let keys: Vec<String> = if args.len() > 2 { args[2..].to_vec() } else { primary.keys().cloned().collect() };
+    let keys: Vec<String> = if args.len() > 2 {
+        args[2..].to_vec()
+    } else {
+        primary.keys().cloned().collect()
+    };
     if keys.is_empty() {
         eprintln!("no ok rows");
         return ExitCode::from(1);
@@ -36,9 +44,17 @@ fn main() -> ExitCode {
             c.conv_metric,
             c.balance_rel,
             if c.pass { "PASS" } else { "FAIL" },
-            if c.notes.is_empty() { String::new() } else { format!("\t{}", c.notes.join("; ")) }
+            if c.notes.is_empty() {
+                String::new()
+            } else {
+                format!("\t{}", c.notes.join("; "))
+            }
         );
     }
     println!("overall\t{}", if all { "PASS" } else { "FAIL" });
-    if all { ExitCode::SUCCESS } else { ExitCode::from(1) }
+    if all {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::from(1)
+    }
 }
