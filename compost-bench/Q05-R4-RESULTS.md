@@ -1,6 +1,6 @@
 # Q-05 r4 results (recorded)
 
-**Written:** Sat 28 Nov 2026, 12:20 PM PST. Pre-registration: `Q05-R4-PREREGISTRATION.md`
+**Written:** Sat 28 Nov 2026, about 12:10 PM PST. Pre-registration: `Q05-R4-PREREGISTRATION.md`
 (commit `81535c5`, before any r4 run); harness commit `988ae1c`. The rule was
 not changed after seeing results.
 
