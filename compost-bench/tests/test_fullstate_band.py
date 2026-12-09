@@ -97,5 +97,31 @@ class BandRegistrationTests(unittest.TestCase):
             self.assertNotIn("pip install", blob)
 
 
+class Q02SolverToleranceTests(unittest.TestCase):
+    """The Q-02 PyADM1 runner uses the explicit tolerances. No integration."""
+
+    def test_runner_wraps_simulate_and_records_balance(self):
+        src = (Path(__file__).resolve().parents[1] / "src" / "adm1_fullstate_pyadm1.py").read_text()
+        self.assertIn("wrap_simulate_checked(ns)", src)
+        self.assertIn("_ch4_transfer_kgCOD_d", src)
+        # wrap must happen before the integration loop starts
+        self.assertLess(src.index("wrap_simulate_checked(ns)"), src.index("sim = simulate("))
+
+    def test_runner_refuses_without_allow(self):
+        import os
+        old = os.environ.pop("YWSIM_ALLOW_INTEGRATION", None)
+        try:
+            from adm1_fullstate_pyadm1 import run_pyadm1
+            with self.assertRaises(RuntimeError):
+                run_pyadm1()
+        finally:
+            if old is not None:
+                os.environ["YWSIM_ALLOW_INTEGRATION"] = old
+
+    def test_default_tolerances_are_the_q05_pair(self):
+        from adm1_sweep_pyadm1 import solver_tolerances
+        self.assertEqual(solver_tolerances(), (1e-8, 1e-12))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
